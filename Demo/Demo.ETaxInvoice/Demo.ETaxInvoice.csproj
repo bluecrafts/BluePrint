@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Rendering and PDF/A-3 only: no database, the documents are JSON files. -->
+    <PackageReference Include="BlueCrafts.BluePrint.Render" Version="1.9.179" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The form, the sample documents, and the fonts the form is drawn with.
+      Samples/ holds Thai text on purpose: the documents are Thai documents.
+      fonts/ is Sarabun (SIL Open Font License 1.1, see fonts/OFL.txt).
+    -->
+    <None Include="Samples\**" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="fonts\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

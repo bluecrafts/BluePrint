@@ -1,0 +1,537 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Client-Side Filter",
+    "description": "The query returns every product; the report keeps only the rows worth printing",
+    "author": "BluePrint"
+  },
+  "report": {
+    "type": "canvas",
+    "layoutUnit": "cm",
+    "page": {
+      "paperSize": {
+        "name": "A4",
+        "widthMm": 210,
+        "heightMm": 297
+      },
+      "orientation": "portrait",
+      "margins": {
+        "top": 1.5,
+        "bottom": 1.5,
+        "left": 1.5,
+        "right": 1.5
+      },
+      "backgroundColor": "#FFFFFF"
+    }
+  },
+  "dataSource": {
+    "dataSourceType": "dbsql",
+    "sql": "SELECT c.CategoryName,\n       p.ProductName,\n       p.UnitsInStock,\n       p.UnitsOnOrder,\n       p.ReorderLevel,\n       CASE WHEN p.Discontinued = 0 THEN 0 ELSE 1 END AS Discontinued,\n       CAST(p.UnitPrice AS REAL) AS UnitPrice\nFROM Products p\nJOIN Categories c ON c.CategoryID = p.CategoryID\nORDER BY c.CategoryName, p.ProductName",
+    "columns": [
+      {
+        "name": "Categories_CategoryName",
+        "dbType": "string"
+      },
+      {
+        "name": "Products_ProductName",
+        "dbType": "string"
+      },
+      {
+        "name": "Products_UnitsInStock",
+        "dbType": "int64"
+      },
+      {
+        "name": "Products_UnitsOnOrder",
+        "dbType": "int64"
+      },
+      {
+        "name": "Products_ReorderLevel",
+        "dbType": "int64"
+      },
+      {
+        "name": "Discontinued",
+        "dbType": "int64"
+      },
+      {
+        "name": "UnitPrice",
+        "dbType": "double"
+      }
+    ]
+  },
+  "filters": "Discontinued = 0 && Products_UnitsInStock <= Products_ReorderLevel",
+  "sortColumns": [],
+  "sections": [
+    {
+      "type": "reportHeader",
+      "height": 2.7,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "AccentBar",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 18,
+            "h": 0.12
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 2,
+            "foreColor": "#1F5FAD",
+            "backColor": "#1F5FAD",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "text": ""
+        },
+        {
+          "name": "Title",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 0.3,
+            "w": 18,
+            "h": 0.9
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 18,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05
+          },
+          "text": "Client-Side Filter"
+        },
+        {
+          "name": "Subtitle",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 1.25,
+            "w": 18,
+            "h": 1.3
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#6B7280",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05
+          },
+          "wrapText": true,
+          "text": "The query has no WHERE clause - it returns all 77 products. What you see is what the report's filter kept: Discontinued = 0 && UnitsInStock <= ReorderLevel. Open Design > Rows > Filter to change it without touching the SQL."
+        }
+      ]
+    },
+    {
+      "type": "pageHeader",
+      "height": 0.7,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "H1",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 7.5,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "Product"
+        },
+        {
+          "name": "H2",
+          "type": "label",
+          "bounds": {
+            "x": 7.7,
+            "y": 0,
+            "w": 4,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "Category"
+        },
+        {
+          "name": "H3",
+          "type": "label",
+          "bounds": {
+            "x": 11.9,
+            "y": 0,
+            "w": 2,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "right",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "In stock"
+        },
+        {
+          "name": "H4",
+          "type": "label",
+          "bounds": {
+            "x": 14.1,
+            "y": 0,
+            "w": 2,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "right",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "On order"
+        },
+        {
+          "name": "H5",
+          "type": "label",
+          "bounds": {
+            "x": 16.3,
+            "y": 0,
+            "w": 1.7,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "right",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "Reorder"
+        }
+      ]
+    },
+    {
+      "type": "detail",
+      "height": 0.65,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "Product",
+          "type": "field",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 7.5,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "source": "Products_ProductName"
+        },
+        {
+          "name": "Category",
+          "type": "field",
+          "bounds": {
+            "x": 7.7,
+            "y": 0,
+            "w": 4,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "source": "Categories_CategoryName"
+        },
+        {
+          "name": "Stock",
+          "type": "field",
+          "bounds": {
+            "x": 11.9,
+            "y": 0,
+            "w": 2,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "foreColorExpression": "Iif(Products_UnitsInStock = 0, \"#B00000\", \"#000000\")",
+            "hAlign": "right",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "source": "Products_UnitsInStock",
+          "format": "#,##0"
+        },
+        {
+          "name": "OnOrder",
+          "type": "field",
+          "bounds": {
+            "x": 14.1,
+            "y": 0,
+            "w": 2,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "source": "Products_UnitsOnOrder",
+          "format": "#,##0"
+        },
+        {
+          "name": "Reorder",
+          "type": "field",
+          "bounds": {
+            "x": 16.3,
+            "y": 0,
+            "w": 1.7,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "source": "Products_ReorderLevel",
+          "format": "#,##0"
+        }
+      ],
+      "alternateBackColor": "#F7F9FC"
+    },
+    {
+      "type": "reportFooter",
+      "printAtBottom": true,
+      "height": 2.4,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "Kept",
+          "type": "computed",
+          "bounds": {
+            "x": 0,
+            "y": 0.2,
+            "w": 18,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 11,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05
+          },
+          "expression": "Count(Products_ProductName for all) + \" rows kept out of the 77 the query returned\""
+        },
+        {
+          "name": "Note",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 0.9,
+            "w": 18,
+            "h": 1.4
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#6B7280",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05
+          },
+          "wrapText": true,
+          "text": "Aggregates count the rows that survive the filter, not the rows the query returned. Filtering in the report costs a round trip of rows you will not print - put the condition in the SQL when the data is large, and here when you want to change it without touching the query."
+        }
+      ]
+    },
+    {
+      "type": "pageFooter",
+      "height": 0.8,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "PageInfo",
+          "type": "computed",
+          "bounds": {
+            "x": 12,
+            "y": 0.1,
+            "w": 6,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 8.5,
+            "foreColor": "#6B7280",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05
+          },
+          "expression": "\"Page \" + Page() + \" of \" + TotalPages()"
+        }
+      ]
+    }
+  ],
+  "noDataShowStructure": true,
+  "paddingFullPage": false,
+  "slotData": []
+}
