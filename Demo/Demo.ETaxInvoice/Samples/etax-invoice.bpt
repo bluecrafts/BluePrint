@@ -1,0 +1,1410 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "e-Tax Invoice",
+    "description": "Thai e-Tax invoice form: tax invoice, invoice, debit note and credit note. Rows are supplied by the host (SetData).",
+    "author": "BluePrint"
+  },
+  "report": {
+    "type": "canvas",
+    "layoutUnit": "cm",
+    "page": {
+      "paperSize": {
+        "name": "A4",
+        "widthMm": 210,
+        "heightMm": 297
+      },
+      "orientation": "portrait",
+      "margins": {
+        "top": 1.2,
+        "bottom": 1.2,
+        "left": 1.5,
+        "right": 1.5
+      },
+      "backgroundColor": "#FFFFFF"
+    }
+  },
+  "dataSource": {
+    "dataSourceType": "external",
+    "columns": [
+      {
+        "name": "DocName",
+        "dbType": "string"
+      },
+      {
+        "name": "DocNameEn",
+        "dbType": "string"
+      },
+      {
+        "name": "DocNo",
+        "dbType": "string"
+      },
+      {
+        "name": "IssueDateText",
+        "dbType": "string"
+      },
+      {
+        "name": "IsNote",
+        "dbType": "int32"
+      },
+      {
+        "name": "RefDocName",
+        "dbType": "string"
+      },
+      {
+        "name": "RefDocNo",
+        "dbType": "string"
+      },
+      {
+        "name": "RefDocDateText",
+        "dbType": "string"
+      },
+      {
+        "name": "Purpose",
+        "dbType": "string"
+      },
+      {
+        "name": "SellerName",
+        "dbType": "string"
+      },
+      {
+        "name": "SellerTaxId",
+        "dbType": "string"
+      },
+      {
+        "name": "SellerBranch",
+        "dbType": "string"
+      },
+      {
+        "name": "SellerAddress",
+        "dbType": "string"
+      },
+      {
+        "name": "SellerPhone",
+        "dbType": "string"
+      },
+      {
+        "name": "BuyerName",
+        "dbType": "string"
+      },
+      {
+        "name": "BuyerTaxId",
+        "dbType": "string"
+      },
+      {
+        "name": "BuyerBranch",
+        "dbType": "string"
+      },
+      {
+        "name": "BuyerAddress",
+        "dbType": "string"
+      },
+      {
+        "name": "VatRate",
+        "dbType": "decimal",
+        "decimals": 2
+      },
+      {
+        "name": "OriginalAmount",
+        "dbType": "decimal",
+        "decimals": 2
+      },
+      {
+        "name": "CorrectAmount",
+        "dbType": "decimal",
+        "decimals": 2
+      },
+      {
+        "name": "SubTotal",
+        "dbType": "decimal",
+        "decimals": 2
+      },
+      {
+        "name": "VatAmount",
+        "dbType": "decimal",
+        "decimals": 2
+      },
+      {
+        "name": "GrandTotal",
+        "dbType": "decimal",
+        "decimals": 2
+      },
+      {
+        "name": "LineNo",
+        "dbType": "int32"
+      },
+      {
+        "name": "ItemCode",
+        "dbType": "string"
+      },
+      {
+        "name": "ItemName",
+        "dbType": "string"
+      },
+      {
+        "name": "Quantity",
+        "dbType": "decimal",
+        "decimals": 2
+      },
+      {
+        "name": "Unit",
+        "dbType": "string"
+      },
+      {
+        "name": "UnitPrice",
+        "dbType": "decimal",
+        "decimals": 2
+      },
+      {
+        "name": "Amount",
+        "dbType": "decimal",
+        "decimals": 2
+      }
+    ]
+  },
+  "sortColumns": [],
+  "culture": "th-TH",
+  "sections": [
+    {
+      "type": "reportHeader",
+      "height": 0,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": []
+    },
+    {
+      "type": "pageHeader",
+      "height": 7.15,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "field_1",
+          "type": "field",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 11,
+            "h": 0.8
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 14,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "source": "SellerName"
+        },
+        {
+          "name": "computed_2",
+          "type": "computed",
+          "bounds": {
+            "x": 0,
+            "y": 0.8,
+            "w": 10.5,
+            "h": 0.9
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "expression": "SellerAddress",
+          "wrapText": true
+        },
+        {
+          "name": "computed_3",
+          "type": "computed",
+          "bounds": {
+            "x": 0,
+            "y": 1.75,
+            "w": 10.5,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "expression": "\"เลขประจำตัวผู้เสียภาษีอากร \" + SellerTaxId + \"   \" + SellerBranch"
+        },
+        {
+          "name": "computed_4",
+          "type": "computed",
+          "bounds": {
+            "x": 0,
+            "y": 2.25,
+            "w": 10.5,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "expression": "\"โทร. \" + SellerPhone"
+        },
+        {
+          "name": "field_5",
+          "type": "field",
+          "bounds": {
+            "x": 11,
+            "y": 0,
+            "w": 7,
+            "h": 0.9
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 16,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "source": "DocName"
+        },
+        {
+          "name": "field_6",
+          "type": "field",
+          "bounds": {
+            "x": 11,
+            "y": 0.9,
+            "w": 7,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "source": "DocNameEn"
+        },
+        {
+          "name": "label_7",
+          "type": "label",
+          "bounds": {
+            "x": 11,
+            "y": 1.55,
+            "w": 3,
+            "h": 0.55
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "text": "เลขที่ / No."
+        },
+        {
+          "name": "field_8",
+          "type": "field",
+          "bounds": {
+            "x": 14,
+            "y": 1.55,
+            "w": 4,
+            "h": 0.55
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "source": "DocNo"
+        },
+        {
+          "name": "label_9",
+          "type": "label",
+          "bounds": {
+            "x": 11,
+            "y": 2.1,
+            "w": 3,
+            "h": 0.55
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "text": "วันที่ / Date"
+        },
+        {
+          "name": "field_10",
+          "type": "field",
+          "bounds": {
+            "x": 14,
+            "y": 2.1,
+            "w": 4,
+            "h": 0.55
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "source": "IssueDateText"
+        },
+        {
+          "name": "line_11",
+          "type": "line",
+          "bounds": {
+            "x": 0,
+            "y": 2.85,
+            "w": 18,
+            "h": 0.02
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "x1": 0,
+          "y1": 2.85,
+          "x2": 18,
+          "y2": 2.85,
+          "penWidth": 2,
+          "penColor": "#1F5FAD",
+          "penStyle": "solid"
+        },
+        {
+          "name": "shape_12",
+          "type": "shape",
+          "bounds": {
+            "x": 0,
+            "y": 3.1,
+            "w": 18,
+            "h": 2.15
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "penWidth": 1,
+          "penColor": "#C9D1DB",
+          "penStyle": "solid",
+          "geometric": "rectangle",
+          "roundCorner": 0
+        },
+        {
+          "name": "label_13",
+          "type": "label",
+          "bounds": {
+            "x": 0.2,
+            "y": 3.15,
+            "w": 6,
+            "h": 0.55
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "bold": true,
+            "foreColor": "#1F5FAD",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "text": "ลูกค้า / Customer"
+        },
+        {
+          "name": "field_14",
+          "type": "field",
+          "bounds": {
+            "x": 0.2,
+            "y": 3.7,
+            "w": 17.6,
+            "h": 0.55
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "source": "BuyerName"
+        },
+        {
+          "name": "computed_15",
+          "type": "computed",
+          "bounds": {
+            "x": 0.2,
+            "y": 4.2,
+            "w": 17.6,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "expression": "BuyerAddress"
+        },
+        {
+          "name": "computed_16",
+          "type": "computed",
+          "bounds": {
+            "x": 0.2,
+            "y": 4.7,
+            "w": 17.6,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "expression": "\"เลขประจำตัวผู้เสียภาษีอากร \" + BuyerTaxId + \"   \" + BuyerBranch"
+        },
+        {
+          "name": "computed_17",
+          "type": "computed",
+          "bounds": {
+            "x": 0,
+            "y": 5.4,
+            "w": 18,
+            "h": 0.55
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "visibleExpression": "IsNote = 1",
+          "expression": "\"อ้างถึง \" + RefDocName + \" เลขที่ \" + RefDocNo + \" ลงวันที่ \" + RefDocDateText"
+        },
+        {
+          "name": "label_18",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 6.05,
+            "w": 18,
+            "h": 1
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "#F1F4F8",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#C9D1DB",
+                "width": 1
+              }
+            }
+          },
+          "text": ""
+        },
+        {
+          "name": "label_19",
+          "type": "label",
+          "bounds": {
+            "x": 0.15,
+            "y": 6.1,
+            "w": 0.8999999999999999,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "text": "ลำดับ"
+        },
+        {
+          "name": "label_20",
+          "type": "label",
+          "bounds": {
+            "x": 0.15,
+            "y": 6.55,
+            "w": 0.8999999999999999,
+            "h": 0.45
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 8,
+            "foreColor": "#555555",
+            "backColor": "Transparent",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "text": "No."
+        },
+        {
+          "name": "label_21",
+          "type": "label",
+          "bounds": {
+            "x": 1.3499999999999999,
+            "y": 6.1,
+            "w": 8,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "text": "รายการ"
+        },
+        {
+          "name": "label_22",
+          "type": "label",
+          "bounds": {
+            "x": 1.3499999999999999,
+            "y": 6.55,
+            "w": 8,
+            "h": 0.45
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 8,
+            "foreColor": "#555555",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "text": "Description"
+        },
+        {
+          "name": "label_23",
+          "type": "label",
+          "bounds": {
+            "x": 9.65,
+            "y": 6.1,
+            "w": 1.7,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "text": "จำนวน"
+        },
+        {
+          "name": "label_24",
+          "type": "label",
+          "bounds": {
+            "x": 9.65,
+            "y": 6.55,
+            "w": 1.7,
+            "h": 0.45
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 8,
+            "foreColor": "#555555",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "text": "Quantity"
+        },
+        {
+          "name": "label_25",
+          "type": "label",
+          "bounds": {
+            "x": 11.65,
+            "y": 6.1,
+            "w": 1.2,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "text": "หน่วย"
+        },
+        {
+          "name": "label_26",
+          "type": "label",
+          "bounds": {
+            "x": 11.65,
+            "y": 6.55,
+            "w": 1.2,
+            "h": 0.45
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 8,
+            "foreColor": "#555555",
+            "backColor": "Transparent",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "text": "Unit"
+        },
+        {
+          "name": "label_27",
+          "type": "label",
+          "bounds": {
+            "x": 13.15,
+            "y": 6.1,
+            "w": 2.2,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "text": "ราคาต่อหน่วย"
+        },
+        {
+          "name": "label_28",
+          "type": "label",
+          "bounds": {
+            "x": 13.15,
+            "y": 6.55,
+            "w": 2.2,
+            "h": 0.45
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 8,
+            "foreColor": "#555555",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "text": "Unit price"
+        },
+        {
+          "name": "label_29",
+          "type": "label",
+          "bounds": {
+            "x": 15.65,
+            "y": 6.1,
+            "w": 2.2,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "text": "จำนวนเงิน"
+        },
+        {
+          "name": "label_30",
+          "type": "label",
+          "bounds": {
+            "x": 15.65,
+            "y": 6.55,
+            "w": 2.2,
+            "h": 0.45
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 8,
+            "foreColor": "#555555",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "text": "Amount"
+        }
+      ]
+    },
+    {
+      "type": "detail",
+      "height": 0.6,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "field_31",
+          "type": "field",
+          "bounds": {
+            "x": 0.15,
+            "y": 0,
+            "w": 0.9,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "source": "LineNo"
+        },
+        {
+          "name": "field_32",
+          "type": "field",
+          "bounds": {
+            "x": 1.35,
+            "y": 0,
+            "w": 8,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "source": "ItemName"
+        },
+        {
+          "name": "field_33",
+          "type": "field",
+          "bounds": {
+            "x": 9.65,
+            "y": 0,
+            "w": 1.7,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "source": "Quantity",
+          "format": "#,##0.##"
+        },
+        {
+          "name": "field_34",
+          "type": "field",
+          "bounds": {
+            "x": 11.65,
+            "y": 0,
+            "w": 1.2,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "source": "Unit"
+        },
+        {
+          "name": "field_35",
+          "type": "field",
+          "bounds": {
+            "x": 13.15,
+            "y": 0,
+            "w": 2.2,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "source": "UnitPrice",
+          "format": "#,##0.00"
+        },
+        {
+          "name": "field_36",
+          "type": "field",
+          "bounds": {
+            "x": 15.65,
+            "y": 0,
+            "w": 2.2,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "source": "Amount",
+          "format": "#,##0.00"
+        },
+        {
+          "name": "line_37",
+          "type": "line",
+          "bounds": {
+            "x": 0,
+            "y": 0.6,
+            "w": 18,
+            "h": 0.02
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "x1": 0,
+          "y1": 0.6,
+          "x2": 18,
+          "y2": 0.6,
+          "penWidth": 1,
+          "penColor": "#E3E7EC",
+          "penStyle": "solid"
+        }
+      ]
+    },
+    {
+      "type": "reportFooter",
+      "height": 5.8,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "line_38",
+          "type": "line",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 18,
+            "h": 0.02
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "x1": 0,
+          "y1": 0,
+          "x2": 18,
+          "y2": 0,
+          "penWidth": 1,
+          "penColor": "#C9D1DB",
+          "penStyle": "solid"
+        },
+        {
+          "name": "computed_39",
+          "type": "computed",
+          "bounds": {
+            "x": 9.6,
+            "y": 0.2,
+            "w": 5.8,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "visibleExpression": "IsNote = 1",
+          "expression": "\"มูลค่าตามเอกสารเดิม / Original value\""
+        },
+        {
+          "name": "computed_40",
+          "type": "computed",
+          "bounds": {
+            "x": 15.4,
+            "y": 0.2,
+            "w": 2.45,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "visibleExpression": "IsNote = 1",
+          "expression": "First(OriginalAmount for all)",
+          "format": "#,##0.00"
+        },
+        {
+          "name": "computed_41",
+          "type": "computed",
+          "bounds": {
+            "x": 9.6,
+            "y": 0.8,
+            "w": 5.8,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "visibleExpression": "IsNote = 1",
+          "expression": "\"มูลค่าที่ถูกต้อง / Correct value\""
+        },
+        {
+          "name": "computed_42",
+          "type": "computed",
+          "bounds": {
+            "x": 15.4,
+            "y": 0.8,
+            "w": 2.45,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "visibleExpression": "IsNote = 1",
+          "expression": "First(CorrectAmount for all)",
+          "format": "#,##0.00"
+        },
+        {
+          "name": "computed_43",
+          "type": "computed",
+          "bounds": {
+            "x": 9.6,
+            "y": 1.4,
+            "w": 5.8,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "expression": "If(IsNote = 1, \"ผลต่าง / Difference\", \"รวมเงิน / Subtotal\")"
+        },
+        {
+          "name": "computed_44",
+          "type": "computed",
+          "bounds": {
+            "x": 15.4,
+            "y": 1.4,
+            "w": 2.45,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "expression": "First(SubTotal for all)",
+          "format": "#,##0.00"
+        },
+        {
+          "name": "computed_45",
+          "type": "computed",
+          "bounds": {
+            "x": 9.6,
+            "y": 2,
+            "w": 5.8,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "expression": "\"ภาษีมูลค่าเพิ่ม \" + String(First(VatRate for all)) + \"% / VAT\""
+        },
+        {
+          "name": "computed_46",
+          "type": "computed",
+          "bounds": {
+            "x": 15.4,
+            "y": 2,
+            "w": 2.45,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "expression": "First(VatAmount for all)",
+          "format": "#,##0.00"
+        },
+        {
+          "name": "computed_47",
+          "type": "computed",
+          "bounds": {
+            "x": 9.6,
+            "y": 2.6,
+            "w": 5.8,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "#F1F4F8",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "expression": "\"จำนวนเงินรวมทั้งสิ้น / Grand total\""
+        },
+        {
+          "name": "computed_48",
+          "type": "computed",
+          "bounds": {
+            "x": 15.4,
+            "y": 2.6,
+            "w": 2.45,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10.5,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "#F1F4F8",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "expression": "First(GrandTotal for all)",
+          "format": "#,##0.00"
+        },
+        {
+          "name": "computed_49",
+          "type": "computed",
+          "bounds": {
+            "x": 0,
+            "y": 0.2,
+            "w": 9.4,
+            "h": 1.1
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "visibleExpression": "IsNote = 1",
+          "expression": "\"เหตุผล / Reason: \" + Purpose",
+          "wrapText": true
+        },
+        {
+          "name": "computed_50",
+          "type": "computed",
+          "bounds": {
+            "x": 0,
+            "y": 2.6,
+            "w": 9.4,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#000000",
+            "backColor": "#F1F4F8",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "expression": "\"(\" + BahtText(First(GrandTotal for all)) + \")\""
+        },
+        {
+          "name": "line_51",
+          "type": "line",
+          "bounds": {
+            "x": 0.8,
+            "y": 4.6,
+            "w": 6.4,
+            "h": 0.02
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "x1": 0.8,
+          "y1": 4.6,
+          "x2": 7.2,
+          "y2": 4.6,
+          "penWidth": 1,
+          "penColor": "#000000",
+          "penStyle": "solid"
+        },
+        {
+          "name": "label_52",
+          "type": "label",
+          "bounds": {
+            "x": 0.8,
+            "y": 4.7,
+            "w": 6.4,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "text": "ผู้รับสินค้า / Received by"
+        },
+        {
+          "name": "label_53",
+          "type": "label",
+          "bounds": {
+            "x": 0.8,
+            "y": 5.2,
+            "w": 6.4,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 8.5,
+            "foreColor": "#555555",
+            "backColor": "Transparent",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "text": "วันที่ / Date ______________"
+        },
+        {
+          "name": "line_54",
+          "type": "line",
+          "bounds": {
+            "x": 10.8,
+            "y": 4.6,
+            "w": 6.4,
+            "h": 0.02
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "x1": 10.8,
+          "y1": 4.6,
+          "x2": 17.200000000000003,
+          "y2": 4.6,
+          "penWidth": 1,
+          "penColor": "#000000",
+          "penStyle": "solid"
+        },
+        {
+          "name": "label_55",
+          "type": "label",
+          "bounds": {
+            "x": 10.8,
+            "y": 4.7,
+            "w": 6.4,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 9,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "text": "ผู้มีอำนาจลงนาม / Authorized signature"
+        },
+        {
+          "name": "label_56",
+          "type": "label",
+          "bounds": {
+            "x": 10.8,
+            "y": 5.2,
+            "w": 6.4,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 8.5,
+            "foreColor": "#555555",
+            "backColor": "Transparent",
+            "hAlign": "center",
+            "vAlign": "middle"
+          },
+          "text": "วันที่ / Date ______________"
+        }
+      ]
+    },
+    {
+      "type": "pageFooter",
+      "height": 0.8,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "line_57",
+          "type": "line",
+          "bounds": {
+            "x": 0,
+            "y": 0.1,
+            "w": 18,
+            "h": 0.02
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "x1": 0,
+          "y1": 0.1,
+          "x2": 18,
+          "y2": 0.1,
+          "penWidth": 1,
+          "penColor": "#C9D1DB",
+          "penStyle": "solid"
+        },
+        {
+          "name": "label_58",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 0.2,
+            "w": 14,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 8,
+            "foreColor": "#555555",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle"
+          },
+          "text": "เอกสารนี้ได้จัดทำและส่งข้อมูลให้แก่กรมสรรพากรด้วยวิธีการทางอิเล็กทรอนิกส์"
+        },
+        {
+          "name": "computed_59",
+          "type": "computed",
+          "bounds": {
+            "x": 14,
+            "y": 0.2,
+            "w": 4,
+            "h": 0.5
+          },
+          "style": {
+            "fontFamily": "Sarabun",
+            "fontSize": 8,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle"
+          },
+          "expression": "\"หน้า \" + Page() + \" / \" + TotalPages()"
+        }
+      ]
+    }
+  ],
+  "noDataShowStructure": true,
+  "paddingFullPage": false,
+  "slotData": []
+}

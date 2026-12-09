@@ -1,0 +1,1015 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "name": "Supplier Product List",
+    "description": "Column lines and cell borders follow the row height when long names wrap (stretchToBand)",
+    "author": "BluePrint"
+  },
+  "report": {
+    "type": "canvas",
+    "layoutUnit": "cm",
+    "page": {
+      "paperSize": {
+        "name": "A4",
+        "widthMm": 210,
+        "heightMm": 297
+      },
+      "orientation": "portrait",
+      "margins": {
+        "top": 1.5,
+        "bottom": 1.5,
+        "left": 1.5,
+        "right": 1.5
+      },
+      "backgroundColor": "#FFFFFF"
+    }
+  },
+  "dataSource": {
+    "dataSourceType": "dbsql",
+    "sql": "SELECT c.CategoryName, p.ProductName, s.CompanyName, s.Country,\n       p.QuantityPerUnit, p.UnitPrice\nFROM Categories c\nJOIN Products p ON p.CategoryID = c.CategoryID\nJOIN Suppliers s ON s.SupplierID = p.SupplierID\nORDER BY c.CategoryName, p.ProductID",
+    "columns": [
+      {
+        "name": "Categories_CategoryName",
+        "dbType": "string"
+      },
+      {
+        "name": "Products_ProductName",
+        "dbType": "string"
+      },
+      {
+        "name": "Suppliers_CompanyName",
+        "dbType": "string"
+      },
+      {
+        "name": "Suppliers_Country",
+        "dbType": "string"
+      },
+      {
+        "name": "Products_QuantityPerUnit",
+        "dbType": "string"
+      },
+      {
+        "name": "Products_UnitPrice",
+        "dbType": "double"
+      }
+    ]
+  },
+  "sortColumns": [],
+  "sections": [
+    {
+      "type": "reportHeader",
+      "height": 2.7,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "AccentBar",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 18,
+            "h": 0.12
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 2,
+            "foreColor": "#1F5FAD",
+            "backColor": "#1F5FAD",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "text": ""
+        },
+        {
+          "name": "Title",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 0.3,
+            "w": 18,
+            "h": 0.9
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 18,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05
+          },
+          "text": "Supplier Product List"
+        },
+        {
+          "name": "Subtitle",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 1.25,
+            "w": 18,
+            "h": 1.3
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#6B7280",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05
+          },
+          "text": "Long product, supplier and pack names wrap onto several lines. The column lines and the cell borders are set to Stretch to band, so they always reach the bottom of the row - however tall the row grows.",
+          "wrapText": true
+        }
+      ]
+    },
+    {
+      "type": "pageHeader",
+      "height": 0.7,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "H1",
+          "type": "label",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 0.9,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "right",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "#"
+        },
+        {
+          "name": "H2",
+          "type": "label",
+          "bounds": {
+            "x": 0.9,
+            "y": 0,
+            "w": 4.3,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "Product"
+        },
+        {
+          "name": "H3",
+          "type": "label",
+          "bounds": {
+            "x": 5.2,
+            "y": 0,
+            "w": 4.4,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "Supplier"
+        },
+        {
+          "name": "H4",
+          "type": "label",
+          "bounds": {
+            "x": 9.6,
+            "y": 0,
+            "w": 4.4,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "Pack"
+        },
+        {
+          "name": "H5",
+          "type": "label",
+          "bounds": {
+            "x": 14,
+            "y": 0,
+            "w": 2,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "right",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "Unit price"
+        },
+        {
+          "name": "H6",
+          "type": "label",
+          "bounds": {
+            "x": 16,
+            "y": 0,
+            "w": 2,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "#F1F4F8",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#B8C2CC",
+                "width": 1
+              }
+            }
+          },
+          "text": "Value band"
+        },
+        {
+          "name": "HeadDivider1",
+          "type": "line",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "x1": 0,
+          "y1": 0,
+          "x2": 0,
+          "y2": 0.7,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "HeadDivider2",
+          "type": "line",
+          "bounds": {
+            "x": 0.9,
+            "y": 0,
+            "w": 0,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "x1": 0.9,
+          "y1": 0,
+          "x2": 0.9,
+          "y2": 0.7,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "HeadDivider3",
+          "type": "line",
+          "bounds": {
+            "x": 5.2,
+            "y": 0,
+            "w": 0,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "x1": 5.2,
+          "y1": 0,
+          "x2": 5.2,
+          "y2": 0.7,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "HeadDivider4",
+          "type": "line",
+          "bounds": {
+            "x": 9.6,
+            "y": 0,
+            "w": 0,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "x1": 9.6,
+          "y1": 0,
+          "x2": 9.6,
+          "y2": 0.7,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "HeadDivider5",
+          "type": "line",
+          "bounds": {
+            "x": 14,
+            "y": 0,
+            "w": 0,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "x1": 14,
+          "y1": 0,
+          "x2": 14,
+          "y2": 0.7,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "HeadDivider6",
+          "type": "line",
+          "bounds": {
+            "x": 16,
+            "y": 0,
+            "w": 0,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "x1": 16,
+          "y1": 0,
+          "x2": 16,
+          "y2": 0.7,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "HeadDivider7",
+          "type": "line",
+          "bounds": {
+            "x": 18,
+            "y": 0,
+            "w": 0,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "x1": 18,
+          "y1": 0,
+          "x2": 18,
+          "y2": 0.7,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        }
+      ]
+    },
+    {
+      "type": "groupHeader",
+      "groupLevel": 1,
+      "groupByColumns": [
+        "Categories_CategoryName"
+      ],
+      "keepHeaderWithFirstDetailRow": true,
+      "height": 0.9,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "CatHead",
+          "type": "field",
+          "bounds": {
+            "x": 0,
+            "y": 0.15,
+            "w": 10,
+            "h": 0.7
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 12.5,
+            "bold": true,
+            "foreColor": "#1F5FAD",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05
+          },
+          "source": "Categories_CategoryName"
+        }
+      ]
+    },
+    {
+      "type": "detail",
+      "height": 0.65,
+      "autoHeight": true,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "alternateBackColor": "#F7F9FC",
+      "elements": [
+        {
+          "name": "RowNo",
+          "type": "computed",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 0.9,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "stretchToBand": true,
+          "expression": "Row()"
+        },
+        {
+          "name": "ProductName",
+          "type": "field",
+          "bounds": {
+            "x": 0.9,
+            "y": 0,
+            "w": 4.3,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingTop": 0.1,
+            "paddingBottom": 0.1,
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "stretchToBand": true,
+          "source": "Products_ProductName",
+          "wrapText": true,
+          "autoHeight": true
+        },
+        {
+          "name": "Supplier",
+          "type": "computed",
+          "bounds": {
+            "x": 5.2,
+            "y": 0,
+            "w": 4.4,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingTop": 0.1,
+            "paddingBottom": 0.1,
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "stretchToBand": true,
+          "expression": "[Suppliers_CompanyName] + \" (\" + [Suppliers_Country] + \")\"",
+          "wrapText": true,
+          "autoHeight": true
+        },
+        {
+          "name": "Pack",
+          "type": "field",
+          "bounds": {
+            "x": 9.6,
+            "y": 0,
+            "w": 4.4,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingTop": 0.1,
+            "paddingBottom": 0.1,
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "stretchToBand": true,
+          "source": "Products_QuantityPerUnit",
+          "wrapText": true,
+          "autoHeight": true
+        },
+        {
+          "name": "UnitPrice",
+          "type": "field",
+          "bounds": {
+            "x": 14,
+            "y": 0,
+            "w": 2,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "stretchToBand": true,
+          "source": "Products_UnitPrice",
+          "format": "#,##0.00"
+        },
+        {
+          "name": "ValueBand",
+          "type": "computed",
+          "bounds": {
+            "x": 16,
+            "y": 0,
+            "w": 2,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "middle",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "bottom": {
+                "style": "solid",
+                "color": "#E3E7EC",
+                "width": 0.5
+              }
+            }
+          },
+          "stretchToBand": true,
+          "expression": "If([Products_UnitPrice] >= 50, \"Premium\", If([Products_UnitPrice] >= 20, \"Standard\", \"Budget\"))"
+        },
+        {
+          "name": "Divider1",
+          "type": "line",
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "stretchToBand": true,
+          "x1": 0,
+          "y1": 0,
+          "x2": 0,
+          "y2": 0.65,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "Divider2",
+          "type": "line",
+          "bounds": {
+            "x": 0.9,
+            "y": 0,
+            "w": 0,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "stretchToBand": true,
+          "x1": 0.9,
+          "y1": 0,
+          "x2": 0.9,
+          "y2": 0.65,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "Divider3",
+          "type": "line",
+          "bounds": {
+            "x": 5.2,
+            "y": 0,
+            "w": 0,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "stretchToBand": true,
+          "x1": 5.2,
+          "y1": 0,
+          "x2": 5.2,
+          "y2": 0.65,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "Divider4",
+          "type": "line",
+          "bounds": {
+            "x": 9.6,
+            "y": 0,
+            "w": 0,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "stretchToBand": true,
+          "x1": 9.6,
+          "y1": 0,
+          "x2": 9.6,
+          "y2": 0.65,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "Divider5",
+          "type": "line",
+          "bounds": {
+            "x": 14,
+            "y": 0,
+            "w": 0,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "stretchToBand": true,
+          "x1": 14,
+          "y1": 0,
+          "x2": 14,
+          "y2": 0.65,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "Divider6",
+          "type": "line",
+          "bounds": {
+            "x": 16,
+            "y": 0,
+            "w": 0,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "stretchToBand": true,
+          "x1": 16,
+          "y1": 0,
+          "x2": 16,
+          "y2": 0.65,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        },
+        {
+          "name": "Divider7",
+          "type": "line",
+          "bounds": {
+            "x": 18,
+            "y": 0,
+            "w": 0,
+            "h": 0.65
+          },
+          "style": {
+            "fontFamily": "Tahoma",
+            "fontSize": 10,
+            "foreColor": "#000000",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top"
+          },
+          "stretchToBand": true,
+          "x1": 18,
+          "y1": 0,
+          "x2": 18,
+          "y2": 0.65,
+          "penWidth": 0.5,
+          "penColor": "#B8C2CC",
+          "penStyle": "solid"
+        }
+      ]
+    },
+    {
+      "type": "groupFooter",
+      "groupLevel": 1,
+      "height": 0.8,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "CatCount",
+          "type": "computed",
+          "bounds": {
+            "x": 0,
+            "y": 0.1,
+            "w": 9,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 9.5,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05
+          },
+          "expression": "Count([Products_ProductName] for group 1) + \" product(s)\""
+        }
+      ]
+    },
+    {
+      "type": "reportFooter",
+      "height": 1.2,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "GrandCount",
+          "type": "computed",
+          "bounds": {
+            "x": 0,
+            "y": 0.1,
+            "w": 18,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 11,
+            "bold": true,
+            "foreColor": "#1F2937",
+            "backColor": "Transparent",
+            "hAlign": "left",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05,
+            "border": {
+              "uniform": false,
+              "top": {
+                "style": "solid",
+                "color": "#6B7280",
+                "width": 0.75
+              }
+            }
+          },
+          "expression": "Count([Products_ProductName]) + \" products in all categories\""
+        }
+      ]
+    },
+    {
+      "type": "pageFooter",
+      "height": 0.8,
+      "repeatOnNewPage": true,
+      "backColor": "Transparent",
+      "elements": [
+        {
+          "name": "PageInfo",
+          "type": "computed",
+          "bounds": {
+            "x": 12,
+            "y": 0.1,
+            "w": 6,
+            "h": 0.6
+          },
+          "style": {
+            "fontFamily": "Segoe UI",
+            "fontSize": 8.5,
+            "foreColor": "#6B7280",
+            "backColor": "Transparent",
+            "hAlign": "right",
+            "vAlign": "top",
+            "paddingLeft": 0.1,
+            "paddingRight": 0.05
+          },
+          "expression": "\"Page \" + Page() + \" of \" + TotalPages()"
+        }
+      ]
+    }
+  ],
+  "noDataShowStructure": true,
+  "paddingFullPage": false,
+  "slotData": []
+}
