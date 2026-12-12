@@ -1,6 +1,6 @@
 # Samples
 
-Six small projects, each the smallest thing that shows one way of using
+Seven small projects, each the smallest thing that shows one way of using
 BluePrint.
 
 The three report samples share one report definition, [`nw-05-invoice.bpt`](../NorthwindBpt/nw-05-invoice.bpt):
@@ -10,9 +10,9 @@ a retrieval argument. It reads the SQLite copy of Northwind in
 is nothing to install or start. `Demo.Render` fills it four ways, one block of
 `Program.cs` each; `Demo.Preview` puts the same four on buttons. Every block and
 every button does the whole job by itself, so each way can be read on its own.
-The two barcode samples share one list of
-values, `BarcodeSamples.cs`, so the page one writes and the window the other
-shows always hold the same symbols.
+The three barcode samples share one list of
+values, `BarcodeSamples.cs`, so the page one writes, the window the other
+shows and the images the reader reads back always hold the same symbols.
 
 | Project | Shows |
 | --- | --- |
@@ -21,6 +21,7 @@ shows always hold the same symbols.
 | `Demo.Designer` | `BluePrintDesignerControl` embedded in a host application, with Retrieve wired to the same database |
 | `Demo.Barcode` | every symbology written out as SVG and PNG, plus one page showing them all |
 | `Demo.Barcode.Wpf` | the same symbologies on screen, re-encoded as you type, drawn by WPF |
+| `Demo.Barcode.Reader` | reading barcodes and QR codes back out of images - a label with three symbols, a tilted JPEG photo, a dark-mode screen - and the options that tell the reader what to look for |
 | `Demo.ETaxInvoice` | Thai e-Tax documents as PDF/A-3U, each PDF carrying its e-Tax XML inside |
 
 ## Running them
@@ -31,6 +32,7 @@ dotnet run --project Demo.Preview
 dotnet run --project Demo.Designer
 dotnet run --project Demo.Barcode
 dotnet run --project Demo.Barcode.Wpf
+dotnet run --project Demo.Barcode.Reader
 dotnet run --project Demo.ETaxInvoice
 ```
 
@@ -38,11 +40,14 @@ dotnet run --project Demo.ETaxInvoice
 of getting the rows described below, and prints what each one did.
 `Demo.Barcode` writes a `barcodes` folder next to its own, holding an SVG and a
 PNG for each symbology and an `index.html` that shows them together.
+`Demo.Barcode.Reader` writes a `samples` folder of images next to its executable,
+reads every one of them and prints, per image, each symbology it found and the
+text it carries; pass a folder of your own pictures to read those instead.
 `Demo.ETaxInvoice` writes an `etax` folder next to its executable, holding a PDF
 and its XML for each sample document. The rest open a window.
 
 `Demo.Preview`, `Demo.Designer` and `Demo.Barcode.Wpf` are WPF applications and
-need Windows. `Demo.Render`, `Demo.Barcode` and `Demo.ETaxInvoice` do not.
+need Windows. `Demo.Render`, `Demo.Barcode`, `Demo.Barcode.Reader` and `Demo.ETaxInvoice` do not.
 
 ## Package versions
 
@@ -54,7 +59,7 @@ change the `Version` in the `.csproj`.
 
 | Package | Pulled in by |
 | --- | --- |
-| `BlueCrafts.BluePrint.Barcode` | `Demo.Barcode` and `Demo.Barcode.Wpf` directly |
+| `BlueCrafts.BluePrint.Barcode` | `Demo.Barcode`, `Demo.Barcode.Wpf` and `Demo.Barcode.Reader` directly |
 | `BlueCrafts.BluePrint.Render` | `Demo.Render` and `Demo.ETaxInvoice` directly, and it brings the barcode package |
 | `BlueCrafts.BluePrint.Render.WPF` | `Demo.Preview` directly, and it brings `BlueCrafts.BluePrint.Render` |
 | `BlueCrafts.BluePrint.Designer` | `Demo.Designer` directly, and it brings the whole chain |
