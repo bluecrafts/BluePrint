@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BlueCrafts.BluePrint.Barcode" Version="1.9.179" />
+    <PackageReference Include="BlueCrafts.BluePrint.Barcode" Version="1.10.183" />
   </ItemGroup>
 
   <ItemGroup>
