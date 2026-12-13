@@ -118,7 +118,7 @@ Documentation with worked examples for reports, expressions, and data sources li
 | [`BlueCrafts.BluePrint.Render`](https://www.nuget.org/packages/BlueCrafts.BluePrint.Render) | the report engine: load a `.bpt` definition, export to PDF, Excel, HTML or print |
 | [`BlueCrafts.BluePrint.Render.WPF`](https://www.nuget.org/packages/BlueCrafts.BluePrint.Render.WPF) | `BluePrintPreviewControl`, the on-screen preview for WPF |
 | [`BlueCrafts.BluePrint.Designer`](https://www.nuget.org/packages/BlueCrafts.BluePrint.Designer) | `BluePrintDesignerControl`, an embeddable WPF report designer |
-| [`BlueCrafts.BluePrint.Barcode`](https://www.nuget.org/packages/BlueCrafts.BluePrint.Barcode) | barcode and QR symbols, with no third party barcode dependency |
+| [`BlueCrafts.BluePrint.Barcode`](https://www.nuget.org/packages/BlueCrafts.BluePrint.Barcode) | barcode and QR symbols, and a reader that decodes them from images, with no third party barcode dependency |
 
 Each package depends on the one below it, so install only the package that
 matches what you are building and the rest of the chain comes with it.
@@ -167,12 +167,31 @@ digit, a character outside its set, more data than it holds.
 *`Demo/Demo.Barcode.Wpf` - every symbology on screen, re-encoded as you type and
 drawn as vector geometry by about a hundred lines of WPF.*
 
+### Barcode Reader
+
+The same package also reads barcodes back. `BarcodeReader` finds and decodes
+every symbology above in photos, scans, screenshots, raw camera buffers and
+video frames, and returns which symbology it found and the text it carries -
+several symbols per image if you ask for them. You can tell it what to look for
+(symbologies, polarity, effort, how many results) so it reads faster. It needs
+no other software and no licence, and gives the same result on Windows and
+Linux.
+
+The manual explains it step by step:
+[Reading Barcodes From Images](https://github.com/bluecrafts/BluePrint/wiki/Render-17-Reading-Barcodes).
+[`Demo/Demo.Barcode.Reader`](Demo/Demo.Barcode.Reader) is a ready-to-run
+example: it writes a folder of sample images - one per symbology, a label with
+three symbols, a tilted photo and a dark-mode phone screen - then reads every
+one and prints what each image holds. Pass a folder to read your own pictures
+instead.
+
 ## Samples
 
 `Demo/` holds small, self-contained projects: the smallest thing that renders a
 report, the preview control in a WPF window, the designer embedded in a host
-application, and two that use the barcode package on its own - one writing every
-symbology out as SVG and PNG, one drawing them on screen with WPF. The three
+application, and three that use the barcode package on its own - one writing every
+symbology out as SVG and PNG, one drawing them on screen with WPF, and one reading
+them back out of images. The three
 report samples all open the same report, an invoice from the Northwind database
 below, so the same output can be followed from the designer to the preview to
 the PDF. Each builds against the published packages, so what you read is what
