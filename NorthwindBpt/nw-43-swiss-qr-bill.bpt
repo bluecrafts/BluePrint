@@ -1289,7 +1289,7 @@
             "fontSize": 9.5,
             "foreColor": "#000000",
             "backColor": "Transparent",
-            "hAlign": "left",
+            "hAlign": "center",
             "vAlign": "top",
             "paddingLeft": 0.1,
             "paddingRight": 0.05
