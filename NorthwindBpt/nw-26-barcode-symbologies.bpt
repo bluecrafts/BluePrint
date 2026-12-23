@@ -340,7 +340,7 @@
             "fontSize": 8,
             "foreColor": "#1F2937",
             "backColor": "Transparent",
-            "hAlign": "left",
+            "hAlign": "center",
             "vAlign": "top",
             "paddingLeft": 0,
             "paddingRight": 0
@@ -373,7 +373,7 @@
             "fontSize": 8,
             "foreColor": "#1F2937",
             "backColor": "Transparent",
-            "hAlign": "left",
+            "hAlign": "center",
             "vAlign": "top",
             "paddingLeft": 0,
             "paddingRight": 0
@@ -406,7 +406,7 @@
             "fontSize": 8,
             "foreColor": "#1F2937",
             "backColor": "Transparent",
-            "hAlign": "left",
+            "hAlign": "center",
             "vAlign": "top",
             "paddingLeft": 0,
             "paddingRight": 0
@@ -439,7 +439,7 @@
             "fontSize": 8,
             "foreColor": "#1F2937",
             "backColor": "Transparent",
-            "hAlign": "left",
+            "hAlign": "center",
             "vAlign": "top",
             "paddingLeft": 0,
             "paddingRight": 0

@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <!-- Rendering and PDF/A-3 only: no database, the documents are JSON files. -->
-    <PackageReference Include="BlueCrafts.BluePrint.Render" Version="1.10.183" />
+    <PackageReference Include="BlueCrafts.BluePrint.Render" Version="1.10.190" />
   </ItemGroup>
 
   <ItemGroup>
