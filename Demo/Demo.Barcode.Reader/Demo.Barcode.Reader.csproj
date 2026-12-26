@@ -10,7 +10,7 @@
 
   <ItemGroup>
     <!-- One package holds the encoder, the renderer and the reader. -->
-    <PackageReference Include="BlueCrafts.BluePrint.Barcode" Version="1.10.190" />
+    <PackageReference Include="BlueCrafts.BluePrint.Barcode" Version="1.11.195" />
   </ItemGroup>
 
   <ItemGroup>
